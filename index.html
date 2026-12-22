@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Selamat Hari Ibu</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Kartu ucapan Hari Ibu berbahasa Indonesia. Ketuk tombol untuk memekarkan bunga dan membuka surat untuk Ibu. Tema merah muda, dengan bunga dan sebuah foto.">
@@ -32,6 +32,7 @@ article p{margin:0 0 14px}
 @keyframes terbang{to{transform:translateY(-112vh) rotate(40deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){#hati,.naik{animation:none}.terbang{display:none}}
 </style>
+<audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
 <main>
 <section id="pembuka">
   <span id="hati" aria-hidden="true">&#10084;&#65038;</span>
@@ -70,7 +71,7 @@ function hati(n){for(let i=0;i<n;i++){const e=document.createElement('i');e.clas
 let ac,gain,timer,i=0;
 const nada=[523,659,784,659,880,784,659,0,587,698,880,698,784,659,523,0];
 function main_(){const f=nada[i++%nada.length];if(!f)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g);g.connect(gain);o.start(t);o.stop(t+1.5)}
-function musik(on){clearInterval(timer);if(on){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.connect(ac.destination)}ac.resume();timer=setInterval(main_,480)}catch(e){}}$('musik').setAttribute('aria-pressed',on);$('musik').textContent=on?'Matikan musik':'Nyalakan musik'}
+function musik(on){clearInterval(timer);const l=$('lagu');if(!l.error){if(on)l.play().catch(()=>{});else l.pause()}else if(on){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.connect(ac.destination)}ac.resume();timer=setInterval(main_,480)}catch(e){}}$('musik').setAttribute('aria-pressed',on);$('musik').textContent=on?'Matikan musik':'Nyalakan musik'}
 $('buka').onclick=()=>{$('pembuka').hidden=true;$('isi').hidden=false;scrollTo(0,0);hati(24);musik(true);setInterval(()=>{if(!document.hidden)hati(1)},900)};
 $('musik').onclick=()=>musik($('musik').getAttribute('aria-pressed')!=='true');
 document.querySelectorAll('.kartu button').forEach(b=>b.onclick=()=>{b.textContent=b.dataset.isi;b.setAttribute('aria-expanded','true');hati(6)});
